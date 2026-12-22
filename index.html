@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stress and strain rosette analyser</title>
+<style>
+:root{color-scheme:light dark;--bg:#eef2f4;--card:#fff;--ink:#172833;--mute:#7b8b95;--blue:#1769aa;--red:#c2413b;--green:#28845a}
+@media(prefers-color-scheme:dark){:root{--bg:#101a20;--card:#18252d;--ink:#e3ecf0;--mute:#81939e;--blue:#62b0ee;--red:#f07c73;--green:#62c794}}
+body{margin:0 auto;max-width:900px;padding:16px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+section{background:var(--card);padding:16px;margin-bottom:16px;border-top:4px solid var(--blue)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.plots{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+input,select,button{display:block;width:100%;box-sizing:border-box;font:inherit;padding:6px}
+table{width:100%;border-collapse:collapse;margin:12px 0}th,td{text-align:left;padding:5px;border-bottom:1px solid var(--mute)}
+svg{width:100%}#mohr{touch-action:none;cursor:crosshair}text{fill:var(--ink);font-size:12px}
+.axis{stroke:var(--mute)}.ring{fill:none;stroke:var(--ink);stroke-width:2}
+line.ref{stroke:var(--mute);stroke-dasharray:5 4}circle.ref{fill:var(--mute)}.pr{fill:var(--green)}
+.sel{stroke:var(--red);stroke-width:2}.selDot{fill:var(--red)}
+.normal{stroke:var(--blue);stroke-width:3}.shear{stroke:var(--red);stroke-width:3}
+</style></head><body>
+<h1>Stress and strain rosette analyser</h1>
+<section id="stress"><h2>2D stress</h2>
+<div class="grid"><label>σx (MPa)<input id="sx" type="number" step="any" value="80"></label><label>σy (MPa)<input id="sy" type="number" step="any" value="20"></label><label>τxy (MPa)<input id="txy" type="number" step="any" value="40"></label><label>Plane angle θ (°)<input id="th" type="number" step="any" value="30"></label></div>
+<label>Rotate the plane<input id="slider" type="range" min="-180" max="180" step="0.5"></label>
+<p>Signs: tension is positive. θ is the angle of the plane’s outward normal n, anticlockwise from +x.
+τxy is positive when it acts towards +y on the +x face. τnt is positive 90° anticlockwise from n.</p>
+<table id="out"></table>
+<div class="grid plots">
+<div><h3>Mohr’s circle</h3><p>+τ is plotted downwards, so the circle turns the same way as the element, by 2θ. Drag on it to change θ.</p><svg id="mohr" viewBox="0 0 360 360"></svg></div>
+<div><h3>Rotated element</h3><p>Blue arrows are normal stress, red arrows are shear. Arrows show direction, not size; values are in the table.</p><svg id="element" viewBox="0 0 360 360"></svg></div>
+</div></section>
+<section id="strain"><h2>Strain rosette</h2>
+<label>Rosette type<select id="type"><option value="rect">Rectangular</option><option value="delta">Delta</option></select></label>
+<p>Gauge angles, anticlockwise from +x: <span id="angles"></span></p>
+<div class="grid"><label>εa (µε)<input id="ea" type="number" step="any" value="600"></label><label>εb (µε)<input id="eb" type="number" step="any" value="500"></label><label>εc (µε)<input id="ec" type="number" step="any" value="-200"></label><label>E (GPa)<input id="E" type="number" step="any" value="200"></label><label>Poisson’s ratio ν<input id="nu" type="number" step="any" value="0.3"></label></div>
+<table id="rout"></table>
+<button id="send">Show these stresses on Mohr’s circle</button></section>
+<script src="mechanics.js"></script><script src="app.js"></script>
+</body></html>
